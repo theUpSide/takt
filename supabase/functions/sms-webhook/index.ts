@@ -582,8 +582,9 @@ Use these EXACT dates when the user mentions relative days.`
       let receiptResponse
       try {
         receiptResponse = await anthropic.messages.create({
-          model: 'claude-sonnet-4-20250514',
+          model: 'claude-sonnet-5',
           max_tokens: 1024,
+          thinking: { type: 'disabled' },
           system: RECEIPT_VISION_PROMPT,
           messages: [
             {
@@ -820,8 +821,9 @@ Use these EXACT dates when the user mentions relative days.`
     let response
     try {
       response = await anthropic.messages.create({
-        model: 'claude-sonnet-4-20250514',
+        model: 'claude-sonnet-5',
         max_tokens: 2048,
+        thinking: { type: 'disabled' },
         system: SMS_SYSTEM_PROMPT,
         messages: [
           {

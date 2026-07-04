@@ -410,8 +410,9 @@ export const useAIStore = create<AIState>()(
           const categoryList = categories.map((c) => c.name).join(', ')
 
           const response = await client.messages.create({
-            model: 'claude-sonnet-4-20250514',
+            model: 'claude-sonnet-5',
             max_tokens: 1024,
+            thinking: { type: 'disabled' },
             system: SYSTEM_PROMPT,
             messages: [
               {
@@ -985,8 +986,9 @@ ${availableTasks.length > 0 ? JSON.stringify(availableTasks, null, 2) : 'None'}
 Please suggest an optimal schedule for the unscheduled tasks.`
 
           const response = await client.messages.create({
-            model: 'claude-sonnet-4-20250514',
+            model: 'claude-sonnet-5',
             max_tokens: 2048,
+            thinking: { type: 'disabled' },
             system: scheduleSystemPrompt,
             messages: [
               {
